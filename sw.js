@@ -1,4 +1,4 @@
-const CACHE_NAME = "safeher-advanced-v1";
+const CACHE_NAME = "safeher-advanced-v2";
 const APP_FILES = [
   "./",
   "./index.html",

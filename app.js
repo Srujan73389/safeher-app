@@ -42,12 +42,17 @@ function renderContacts() {
     list.innerHTML = '<li class="muted">No contacts saved yet. Add someone you trust.</li>';
     return;
   }
-  list.innerHTML = contacts.map((contact, index) => `
+  list.innerHTML = contacts.map((contact, index) => {
+    const safePhone = String(contact.phone || "").replace(/[^\d+]/g, "");
+    const safeName = escapeHTML(contact.name);
+    return `
     <li>
-      <div class="contact-info"><b>${escapeHTML(contact.name)}</b><span>${escapeHTML(contact.phone)}</span></div>
-      <a class="call-link" href="tel:${encodeURIComponent(contact.phone)}">Call</a>
+      <div class="contact-info"><b>${safeName}</b><span>${escapeHTML(contact.phone)}</span></div>
+      <a class="call-link" href="tel:${safePhone}" aria-label="Call ${safeName}">Call</a>
+      <a class="msg-link" href="sms:${safePhone}" aria-label="Message ${safeName}">Msg</a>
       <button class="remove-contact" data-index="${index}" aria-label="Remove contact">✕</button>
-    </li>`).join("");
+    </li>`;
+  }).join("");
 }
 $("contactForm").addEventListener("submit", event => {
   event.preventDefault();
