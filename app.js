@@ -417,7 +417,7 @@ $("installFallback").addEventListener("click", () => {
 /* Cache the app shell for offline reopening. */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {
       toast("Offline setup could not start. Check that sw.js is in the project folder.");
     });
   });

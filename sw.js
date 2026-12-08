@@ -1,4 +1,4 @@
-const CACHE_NAME = "safeher-advanced-v2";
+const CACHE_NAME = "safeher-advanced-v3";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -32,20 +32,20 @@ self.addEventListener("fetch", event => {
   if (requestURL.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        }
-        return response;
-      }).catch(() => {
+    fetch(event.request).then(response => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+      }
+      return response;
+    }).catch(() =>
+      caches.match(event.request).then(cached => {
+        if (cached) return cached;
         if (event.request.mode === "navigate") return caches.match("./index.html");
         return new Response("Offline: this resource is not cached.", {
           status: 503, headers: { "Content-Type": "text/plain" }
         });
-      });
-    })
+      })
+    )
   );
 });
