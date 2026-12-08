@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c81d48">
+  <meta name="description" content="SafeHer personal safety and emergency support app">
+  <title>SafeHer Advanced</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PERSONAL SAFETY</p>
+      <h1>SafeHer <span class="advanced">ADVANCED</span></h1>
+    </div>
+    <div class="status-stack">
+      <span id="networkStatus" class="status online">Online</span>
+      <span id="batteryStatus" class="status">Battery: --</span>
+    </div>
+  </header>
+
+  <section class="hero card">
+    <p class="eyebrow">NEED HELP?</p>
+    <button id="sosButton" class="sos-button" type="button" aria-label="Hold for two seconds to start emergency alert">
+      <span class="sos-ring"></span>
+      <span class="sos-label">SOS</span>
+      <small>HOLD FOR 2 SECONDS</small>
+    </button>
+    <p id="sosMessage" class="muted center" aria-live="polite">Your emergency message will be prepared for your trusted contacts.</p>
+    <div class="button-row">
+      <button id="sirenButton" class="button secondary" type="button">Start siren</button>
+      <button id="call112Button" class="button danger-outline" type="button">Call 112</button>
+    </div>
+    <div id="countdownPanel" class="countdown-panel" hidden>
+      <strong>Emergency alert in <span id="countdownNumber">5</span> seconds</strong>
+      <button id="cancelCountdown" class="button secondary" type="button">Cancel alert</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">LOCATION SERVICES</p><h2>My live location</h2></div><span class="pill">GPS</span></div>
+    <p id="coordinates" class="coordinates">Waiting for location permission…</p>
+    <p id="locationInfo" class="muted small">Allow location access. GPS positioning may work without mobile internet.</p>
+    <div class="button-row">
+      <button id="shareLocation" class="button primary" type="button">Share location</button>
+      <button id="copyLocation" class="button secondary" type="button">Copy map link</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">PEOPLE YOU TRUST</p><h2>Emergency contacts</h2></div></div>
+    <ul id="contactList" class="contact-list"><li class="muted">No contacts saved yet.</li></ul>
+    <form id="contactForm" class="contact-form">
+      <label for="contactName">Contact name</label>
+      <input id="contactName" maxlength="40" placeholder="Example: Mother" required>
+      <label for="contactPhone">Phone number</label>
+      <input id="contactPhone" type="tel" inputmode="tel" maxlength="20" placeholder="Example: +91 9876543210" required>
+      <button class="button primary" type="submit">Add trusted contact</button>
+    </form>
+    <p class="muted small">Contacts are stored in this browser on this device. SOS opens your messaging app; you must review and send the message.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">QUICK SAFETY TOOLS</p><h2>Smart emergency features</h2></div></div>
+    <div class="tool-grid">
+      <button id="shakeButton" class="tool" type="button"><span class="tool-icon">📳</span><b>Shake SOS</b><small id="shakeStatus">Not enabled</small></button>
+      <button id="voiceButton" class="tool" type="button"><span class="tool-icon">🎙️</span><b>Voice SOS</b><small id="voiceStatus">Tap to start listening</small></button>
+      <button id="fakeCallButton" class="tool" type="button"><span class="tool-icon">📞</span><b>Fake call</b><small>Simulate incoming call</small></button>
+      <button id="installButton" class="tool" type="button" hidden><span class="tool-icon">📲</span><b>Install app</b><small>Add SafeHer to home screen</small></button>
+    </div>
+    <p class="muted small">Shake and voice features depend on browser/device support. Voice recognition may need internet.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">PERSONAL EVIDENCE</p><h2>Audio recorder</h2></div><span id="recordingState" class="pill">Ready</span></div>
+    <p class="muted small">Recording starts only after you tap Start and grant microphone permission. Audio stays on this device unless you choose to share it.</p>
+    <div class="button-row">
+      <button id="recordButton" class="button primary" type="button">Start recording</button>
+      <button id="stopRecordButton" class="button secondary" type="button" disabled>Stop recording</button>
+    </div>
+    <a id="downloadRecording" class="download-link" hidden download="safeher-emergency-recording.webm">Download recording</a>
+  </section>
+
+  <section class="card">
+    <div class="section-heading"><div><p class="eyebrow">INDIA EMERGENCY SUPPORT</p><h2>Helplines</h2></div></div>
+    <div class="helpline-grid">
+      <a href="tel:112"><b>112</b><span>All emergencies</span></a>
+      <a href="tel:1091"><b>1091</b><span>Women helpline</span></a>
+      <a href="tel:181"><b>181</b><span>Women in distress</span></a>
+      <a href="tel:100"><b>100</b><span>Police</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>SafeHer is a personal safety aid, not an emergency-response service. In immediate danger, contact local emergency services directly.</p>
+    <button id="installFallback" class="text-button" type="button">How to install SafeHer</button>
+  </footer>
+</main>
+
+<div id="fakeCallScreen" class="fake-call-screen" hidden>
+  <p class="incoming">INCOMING CALL · SIMULATION</p>
+  <div class="caller-avatar">☎</div>
+  <h2 id="fakeCallerName">Mom</h2>
+  <p>Mobile · Simulated call</p>
+  <div class="fake-call-actions">
+    <button id="declineFakeCall" class="round-action decline" type="button">✕<small>Decline</small></button>
+    <button id="answerFakeCall" class="round-action answer" type="button">☎<small>Answer</small></button>
+  </div>
+  <p id="fakeCallNote" class="muted">This is only a visual simulation. It does not place or receive a real call.</p>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

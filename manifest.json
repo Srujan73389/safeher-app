@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "SafeHer Advanced Women Safety",
+  "short_name": "SafeHer",
+  "description": "Personal safety and emergency support application",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f0f8",
+  "theme_color": "#c81d48",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
